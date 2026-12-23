@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Sales Forza: Contact page
+   Hero, breadcrumb and shared page styles come from style.css + about.css.
+   ========================================================================== */
+
+/* slightly shorter hero than About: the form is the point of this page */
+.ct-hero { min-height: max(calc(74svh - 28px), 560px); }
+.ct-hero .hero__copy .text { max-width: 560px; }
+
+/* ---------- Three ways to start ---------- */
+.ct-ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+.ct-way { min-height: 300px; }
+.ct-way__kick { display: block; font-family: var(--_font-family---font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 12px; transition: color .45s; }
+.ct-way__go { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 500; }
+.ct-way__go svg { width: 13px !important; height: 13px !important; color: inherit !important; transform: none !important; transition: transform .4s var(--ease) !important; }
+.ct-way:hover .ct-way__kick { color: var(--gold-light); }
+.ct-way:hover .ct-way__go svg { transform: translateX(4px) !important; }
+
+/* ---------- What happens next ---------- */
+.ct-next { list-style: none; margin: 12px 0 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
+.ct-next li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.ct-next span { font-family: var(--_font-family---font-mono); font-size: 12.5px; letter-spacing: .08em; color: var(--gold-dark); padding-top: 3px; }
+.ct-next b { display: block; font-size: 17px; font-weight: 500; color: var(--black-out-color); margin-bottom: 4px; }
+.ct-next p { font-size: 14.5px; line-height: 1.55; color: var(--slate-gray-color); }
+
+/* form sits on the soft section, so make it white */
+.page-contact .form { background: var(--white); border: 1px solid rgba(11, 31, 58, .07); border-radius: 26px; }
+.page-contact .form__status { background: var(--soft-bg); }
+
+/* flags strip follows the soft form section */
+.page-contact .ab-flags { padding-top: 0; }
+
+@media (max-width: 991px) {
+  .ct-ways { grid-template-columns: 1fr; }
+  .ct-way { min-height: 0; }
+}
+@media (max-width: 767px) {
+  .page-contact .form { padding: 24px 18px; border-radius: 20px; }
+}

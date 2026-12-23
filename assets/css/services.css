@@ -1,0 +1,92 @@
+/* ==========================================================================
+   Sales Forza: Services page
+   Hero, breadcrumb, CTA and shared styles come from style.css + about.css.
+   ========================================================================== */
+
+.sv-hero { min-height: max(calc(78svh - 28px), 580px); }
+.sv-hero .hero__copy .text { max-width: 600px; }
+
+/* ---------- Index chips: jump to a service ---------- */
+.sv-index { list-style: none; margin: 44px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.sv-index a {
+  display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 20px 0 16px; border-radius: 999px;
+  background: var(--white); border: 1px solid rgba(11, 31, 58, .08); font-size: 15px; font-weight: 500; color: var(--night-color);
+  transition: background-color .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease);
+}
+.sv-index a span { font-family: var(--_font-family---font-mono); font-size: 11.5px; letter-spacing: .08em; color: var(--gold-dark); transition: color .4s; }
+.sv-index a:hover { background: var(--night-color); color: var(--white); border-color: var(--night-color); }
+.sv-index a:hover span { color: var(--gold-light); }
+
+/* ---------- Alternating service rows ---------- */
+.sv-rows { display: grid; gap: clamp(56px, 7vw, 110px); margin-top: clamp(56px, 6vw, 90px); }
+.sv-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 90px); align-items: center; scroll-margin-top: 110px; }
+.sv-row:nth-child(even) .sv-row__img { order: 2; }
+.sv-row__img { border-radius: 26px; overflow: hidden; aspect-ratio: 4 / 3; }
+.sv-row__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.sv-row__body { display: grid; gap: 18px; justify-items: start; max-width: 520px; }
+.sv-row__num { font-family: var(--_font-family---font-mono); font-size: 13px; letter-spacing: .1em; color: var(--gold-dark); padding-bottom: 14px; border-bottom: 1px solid var(--line); width: 100%; }
+.sv-row h3 { font-size: clamp(28px, 3vw, 44px); line-height: 1.06; letter-spacing: -0.035em; font-weight: 500; color: var(--night-color); }
+.sv-row p { font-size: 17px; line-height: 1.6; color: var(--slate-gray-color); }
+.sv-row__go { display: inline-flex; align-items: center; gap: 12px; height: 48px; padding: 0 6px 0 20px; margin-top: 6px; border-radius: 999px; background: var(--night-color); color: var(--white); font-size: 14.5px; font-weight: 500; transition: background-color .4s; }
+.sv-row__go span { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--white); color: var(--night-color); transition: background-color .4s; }
+.sv-row__go svg { width: 14px; height: 14px; transform: rotate(-45deg); transition: transform .5s var(--ease); }
+.sv-row__go:hover { background: #000; }
+.sv-row__go:hover span { background: var(--gold-light); }
+.sv-row__go:hover svg { transform: none; }
+
+/* ---------- Six steps ---------- */
+.sv-steps { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: none; }
+.sv-steps li {
+  position: relative; display: grid; align-content: start; gap: 12px; padding: 26px 26px 30px; border-radius: 22px;
+  background: var(--white); border: 1px solid rgba(11, 31, 58, .07); transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+}
+.sv-steps li::before { content: ""; position: absolute; left: 26px; top: 0; width: 28px; height: 2px; background: var(--gold); transition: width .6s var(--ease); }
+.sv-steps li:hover { box-shadow: 0 24px 40px -26px rgba(11, 31, 58, .3); }
+.sv-steps li:hover::before { width: calc(100% - 52px); }
+.sv-steps span { font-family: var(--_font-family---font-mono); font-size: 12.5px; letter-spacing: .1em; color: var(--gold-dark); margin-bottom: 18px; }
+.sv-steps h3 { font-size: 21px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; color: var(--night-color); }
+.sv-steps p { font-size: 15px; line-height: 1.6; color: var(--slate-gray-color); }
+
+@media (max-width: 991px) {
+  .sv-row { grid-template-columns: 1fr; }
+  .sv-row:nth-child(even) .sv-row__img { order: 0; }
+  .sv-row__body { max-width: none; }
+  .sv-steps { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 767px) {
+  .sv-index a { height: 42px; font-size: 14px; }
+  .sv-row__img { border-radius: 20px; }
+  .sv-row p { font-size: 15.5px; }
+  .sv-steps { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   Industries page (shares this file with Services)
+   ========================================================================== */
+.ig-grid { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.ig-grid .ind-card { width: auto; height: auto; min-height: 480px; }
+.ig-grid .ind-card__media { min-height: 220px; }
+
+.ig-buyers { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.ig-buyers li {
+  position: relative; display: grid; gap: 14px; align-content: start; padding: 24px 22px 26px; border-radius: 22px; min-height: 200px;
+  background: var(--white); border: 1px solid rgba(11, 31, 58, .07); transition: background-color .45s var(--ease), color .45s var(--ease), transform .5s var(--ease);
+}
+.ig-buyers li:hover { background: var(--night-color); color: var(--white); }
+.ig-buyers__ic { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--soft-bg); color: var(--night-color); transition: background-color .45s, color .45s; }
+.ig-buyers__ic svg { width: 22px; height: 22px; }
+.ig-buyers li:hover .ig-buyers__ic { background: var(--gold-light); }
+.ig-buyers__n { font-family: var(--_font-family---font-mono); font-size: 12px; letter-spacing: .1em; color: var(--gold-dark); margin-top: auto; padding-top: 28px; }
+.ig-buyers li:hover .ig-buyers__n { color: var(--gold-light); }
+.ig-buyers b { font-size: 20px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; }
+
+/* marquee band on this page sits between two sections */
+.page-industries .bigword { margin-block: var(--section-y); }
+
+@media (max-width: 1199px) { .ig-grid { grid-template-columns: 1fr 1fr; } .ig-buyers { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 767px) {
+  .ig-grid { grid-template-columns: 1fr; }
+  .ig-grid .ind-card { min-height: 440px; }
+  .ig-buyers { grid-template-columns: 1fr 1fr; }
+  .ig-buyers li { min-height: 170px; }
+}
